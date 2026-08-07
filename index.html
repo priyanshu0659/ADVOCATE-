@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhupendra Vikram — Advocate | GST & Income Tax Consultancy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --paper: #ffffff;
+  --paper-deep: #f3f4f6;
+  --ink: #0b2545;
+  --ink-soft: #3c5378;
+  --ink-faint: #7f8fac;
+  --rule: #c7cfdb;
+  --rule-dark: #a6b2c6;
+  --stamp-green: #a37c2c;
+  --stamp-red: #7a2e2e;
+  --brass: #a37c2c;
+  --white: #fbfbf9;
+  --shadow: rgba(11,37,69,0.16);
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'IBM Plex Sans', sans-serif;
+  font-size:16px;
+  line-height:1.55;
+}
+
+h1,h2,h3{
+  font-family:'Zilla Slab', serif;
+  margin:0;
+  color:var(--ink);
+  letter-spacing:0.01em;
+}
+
+.mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
+
+a{ color:inherit; }
+
+.wrap{
+  max-width:1120px;
+  margin:0 auto;
+  padding:0 32px;
+}
+
+/* ---------- HEADER ---------- */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(242,243,238,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--rule-dark);
+}
+.header-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 32px;
+  max-width:1120px; margin:0 auto;
+}
+.brandmark{
+  display:flex; align-items:center; gap:12px;
+}
+.seal-mini{
+  width:38px; height:38px; border-radius:50%;
+  border:2px solid var(--brass);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Zilla Slab',serif; font-weight:700; font-size:15px;
+  color:var(--brass);
+  flex-shrink:0;
+}
+.brand-text{ line-height:1.15; }
+.brand-text .name{ font-family:'Zilla Slab',serif; font-weight:700; font-size:16px; text-transform:uppercase; letter-spacing:0.03em; }
+.brand-text .role{ font-size:11.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.08em; }
+
+nav{ display:flex; align-items:center; gap:28px; }
+nav a{
+  text-decoration:none; font-size:14px; color:var(--ink-soft);
+  font-weight:500; position:relative; padding-bottom:3px;
+}
+nav a:hover{ color:var(--ink); }
+nav a.cta{
+  background:var(--ink); color:var(--white);
+  padding:9px 18px; border-radius:2px;
+  font-family:'IBM Plex Mono',monospace; font-size:12.5px;
+  text-transform:uppercase; letter-spacing:0.06em;
+}
+.nav-toggle{ display:none; }
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:76px 0 60px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-inner{
+  display:grid; grid-template-columns:1.35fr 0.85fr; gap:48px; align-items:center;
+}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px; text-transform:uppercase; letter-spacing:0.14em;
+  color:var(--stamp-red);
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:18px;
+  opacity:0; animation: fadeUp 0.7s ease forwards 0.1s;
+}
+.eyebrow::before{ content:''; width:26px; height:1px; background:var(--stamp-red); display:inline-block; }
+
+.hero h1{
+  font-size:clamp(38px, 5.4vw, 60px);
+  font-weight:700;
+  line-height:1.03;
+  opacity:0; animation: fadeUp 0.75s ease forwards 0.25s;
+}
+.hero h1 .sub{
+  display:block; font-size:0.36em; font-weight:500; font-style:italic;
+  color:var(--ink-soft); margin-top:14px; letter-spacing:0.01em;
+}
+
+.hero p.lede{
+  margin-top:22px; max-width:480px; font-size:16.5px; color:var(--ink-soft);
+  opacity:0; animation: fadeUp 0.75s ease forwards 0.4s;
+}
+
+.hero-actions{
+  margin-top:32px; display:flex; gap:14px; flex-wrap:wrap;
+  opacity:0; animation: fadeUp 0.75s ease forwards 0.55s;
+}
+.btn{
+  font-family:'IBM Plex Mono',monospace; font-size:13px; text-transform:uppercase;
+  letter-spacing:0.06em; text-decoration:none; padding:14px 24px;
+  border-radius:2px; display:inline-flex; align-items:center; gap:10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary{ background:var(--ink); color:var(--white); }
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 18px var(--shadow); }
+.btn-ghost{ border:1.5px solid var(--ink); color:var(--ink); }
+.btn-ghost:hover{ background:var(--ink); color:var(--white); }
+
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(16px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+/* seal graphic */
+.seal-wrap{ display:flex; align-items:center; justify-content:center; position:relative; }
+.seal{
+  width:260px; height:260px; position:relative;
+  animation: sealIn 0.9s cubic-bezier(.2,.8,.2,1) 0.5s both;
+}
+@keyframes sealIn{
+  0%{ opacity:0; transform:scale(1.5) rotate(-18deg); }
+  100%{ opacity:1; transform:scale(1) rotate(-8deg); }
+}
+.seal svg{ width:100%; height:100%; animation: sealSpin 40s linear infinite; }
+.seal-center{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center;
+  transform:rotate(-8deg);
+}
+.seal-center .big{
+  font-family:'Zilla Slab',serif; font-weight:700; font-size:15px;
+  color:var(--stamp-green); letter-spacing:0.02em; line-height:1.15;
+}
+.seal-center .small{
+  font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--stamp-green);
+  letter-spacing:0.12em; margin-top:5px; text-transform:uppercase;
+}
+@keyframes sealSpin{
+  from{ transform:rotate(0deg); } to{ transform:rotate(360deg); }
+}
+
+/* ---------- SECTION LABELS ---------- */
+.section{ padding:78px 0; border-top:1px solid var(--rule-dark); }
+.section-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:24px;
+  margin-bottom:44px; flex-wrap:wrap;
+}
+.section-tag{
+  font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase;
+  letter-spacing:0.14em; color:var(--brass);
+}
+.section h2{ font-size:clamp(26px,3.4vw,36px); margin-top:8px; }
+.section-note{ max-width:320px; font-size:14px; color:var(--ink-soft); text-align:right; }
+
+/* ---------- SERVICES LEDGER ---------- */
+.ledger{ border-top:1px solid var(--rule-dark); }
+.ledger-row{
+  display:grid; grid-template-columns:64px 1fr auto; align-items:center;
+  gap:24px; padding:26px 4px; border-bottom:1px solid var(--rule-dark);
+  position:relative; overflow:hidden;
+}
+.ledger-num{ font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-faint); }
+.ledger-title{ font-family:'Zilla Slab',serif; font-size:21px; font-weight:600; }
+.ledger-desc{ font-size:14px; color:var(--ink-soft); margin-top:4px; max-width:520px; }
+.ledger-actions{ display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.stamp-badge{
+  font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase;
+  letter-spacing:0.08em; color:var(--stamp-green); border:1.5px solid var(--stamp-green);
+  padding:7px 14px; border-radius:2px; white-space:nowrap;
+  transform:rotate(-6deg) scale(0.6); opacity:0;
+  transition: transform 0.45s cubic-bezier(.2,1.4,.4,1), opacity 0.35s ease;
+}
+.ledger-row.in-view .stamp-badge{ transform:rotate(-6deg) scale(1); opacity:1; }
+.wa-link{
+  display:inline-flex; align-items:center; gap:7px;
+  font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase;
+  letter-spacing:0.06em; color:var(--ink-soft); text-decoration:none;
+  white-space:nowrap; transition: color 0.2s ease;
+}
+.wa-link svg{ width:14px; height:14px; flex-shrink:0; fill:#2fae5a; }
+.wa-link:hover{ color:var(--ink); }
+
+/* ---------- COMPLIANCE CALENDAR (signature element) ---------- */
+.calendar-panel{
+  background:var(--ink); color:var(--paper);
+  border-radius:4px; padding:40px 0 0;
+  position:relative; overflow:hidden;
+}
+.calendar-head{ padding:0 36px 28px; }
+.calendar-head .section-tag{ color:#c7b874; }
+.calendar-head h2{ color:var(--white); }
+.calendar-head p{ color:#b7bfcf; max-width:520px; font-size:14.5px; margin-top:10px; }
+
+.track-wrap{
+  position:relative; border-top:1px solid rgba(255,255,255,0.16);
+  padding:30px 0 36px;
+}
+.today-flag{
+  position:absolute; left:36px; top:0; bottom:0; width:2px;
+  background:var(--stamp-red); z-index:3;
+}
+.today-flag::before{
+  content:'TODAY'; position:absolute; top:-22px; left:-6px;
+  font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em;
+  color:var(--stamp-red); white-space:nowrap;
+}
+.track{
+  display:flex; gap:20px; width:max-content;
+  padding-left:80px;
+  animation: scrollTrack 34s linear infinite;
+}
+.track:hover{ animation-play-state:paused; }
+@keyframes scrollTrack{
+  from{ transform:translateX(0); }
+  to{ transform:translateX(-50%); }
+}
+.due-card{
+  flex:0 0 auto; width:210px; background:rgba(251,251,248,0.05);
+  border:1px solid rgba(255,255,255,0.14); border-radius:3px; padding:18px 18px 20px;
+}
+.due-card .date{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:#c7b874; letter-spacing:0.05em; }
+.due-card .form{ font-family:'Zilla Slab',serif; font-size:18px; font-weight:600; margin-top:8px; color:var(--white); }
+.due-card .who{ font-size:12.5px; color:#a7b0c2; margin-top:6px; line-height:1.4; }
+.freq{
+  display:inline-block; margin-top:12px; font-family:'IBM Plex Mono',monospace;
+  font-size:10px; text-transform:uppercase; letter-spacing:0.08em;
+  padding:3px 8px; border-radius:2px;
+}
+.freq.monthly{ background:rgba(163,124,44,0.35); color:#e3c273; }
+.freq.quarterly{ background:rgba(59,83,120,0.35); color:#a9bede; }
+.freq.annual{ background:rgba(122,46,46,0.35); color:#d79c9c; }
+
+/* ---------- TRUST STRIP ---------- */
+.trust-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--rule-dark); border:1px solid var(--rule-dark); }
+.trust-item{ background:var(--paper); padding:32px 28px; }
+.trust-item .num{ font-family:'IBM Plex Mono',monospace; color:var(--brass); font-size:13px; }
+.trust-item h3{ font-size:19px; margin-top:12px; font-weight:600; }
+.trust-item p{ font-size:14px; color:var(--ink-soft); margin-top:8px; }
+
+/* ---------- CONTACT ---------- */
+.contact{
+  padding:80px 0 90px; position:relative; text-align:center;
+}
+.contact .eyebrow{ justify-content:center; opacity:1; animation:none; }
+.contact .eyebrow::before, .contact .eyebrow::after{ content:''; width:26px; height:1px; background:var(--stamp-red); display:inline-block; }
+.contact h2{ font-size:clamp(28px,4vw,42px); margin-top:14px; }
+.contact p{ color:var(--ink-soft); max-width:480px; margin:16px auto 0; font-size:15.5px; }
+.contact-options{ margin-top:30px; display:flex; justify-content:center; }
+
+/* ---------- FLOATING WHATSAPP BUTTON ---------- */
+.wa-float{
+  position:fixed; right:22px; bottom:22px; z-index:60;
+  width:58px; height:58px; border-radius:50%;
+  background:#25D366; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 20px rgba(11,37,69,0.28);
+  text-decoration:none;
+}
+.wa-float svg{ width:28px; height:28px; fill:#ffffff; }
+.wa-float::before{
+  content:''; position:absolute; inset:0; border-radius:50%;
+  background:#25D366; opacity:0.55;
+  animation: waPulse 2.2s ease-out infinite;
+}
+@keyframes waPulse{
+  0%{ transform:scale(1); opacity:0.55; }
+  100%{ transform:scale(1.9); opacity:0; }
+}
+.wa-float-label{
+  position:absolute; right:70px; top:50%; transform:translateY(-50%);
+  background:var(--ink); color:var(--white); font-family:'IBM Plex Mono',monospace;
+  font-size:11.5px; padding:8px 12px; border-radius:2px; white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity 0.2s ease;
+}
+.wa-float:hover .wa-float-label{ opacity:1; }
+@media (max-width:640px){
+  .wa-float{ right:16px; bottom:16px; width:52px; height:52px; }
+  .wa-float-label{ display:none; }
+}
+.email-link{
+  display:inline-flex; align-items:center; gap:12px;
+  margin-top:34px; font-family:'IBM Plex Mono',monospace; font-size:clamp(16px,2.6vw,22px);
+  color:var(--ink); text-decoration:none; border-bottom:2px solid var(--stamp-green);
+  padding-bottom:6px; transition: color 0.2s ease, border-color 0.2s ease;
+}
+.email-link:hover{ color:var(--stamp-green); }
+.contact-note{ margin-top:26px; font-size:13px; color:var(--ink-faint); }
+
+footer{
+  border-top:1px solid var(--rule-dark); padding:26px 0; text-align:center;
+  font-size:12.5px; color:var(--ink-faint); font-family:'IBM Plex Mono',monospace;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 860px){
+  .hero-inner{ grid-template-columns:1fr; }
+  .seal-wrap{ order:-1; }
+  .seal{ width:170px; height:170px; }
+  nav{ display:none; }
+  .trust-grid{ grid-template-columns:1fr; }
+  .ledger-row{ grid-template-columns:40px 1fr; }
+  .ledger-actions{ grid-column:1 / -1; align-items:flex-start; margin-top:8px; }
+  .section-note{ text-align:left; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  .track{ animation:none; }
+  .seal svg{ animation:none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brandmark">
+      <div class="seal-mini">BV</div>
+      <div class="brand-text">
+        <div class="name">Bhupendra Vikram</div>
+        <div class="role">Advocate · Tax Consultancy</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#calendar">Filing Calendar</a>
+      <a href="#contact">Contact</a>
+      <a class="cta cta-wa" href="https://wa.me/916386767623?text=Hi%2C%20I%27d%20like%20to%20book%20a%20service." target="_blank" rel="noopener">Book on WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Advocate · GST &amp; Income Tax Practice</div>
+      <h1>Bhupendra Vikram
+        <span class="sub">Registrations filed. Returns tracked. Deadlines kept.</span>
+      </h1>
+      <p class="lede">An advocate-led consultancy handling GST registration, MSME/Udyam registration, TDS returns, and monthly &amp; quarterly GST compliance for proprietors, firms and small businesses.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://wa.me/916386767623?text=Hi%2C%20I%27d%20like%20to%20book%20a%20service." target="_blank" rel="noopener">Book on WhatsApp →</a>
+        <a class="btn btn-ghost" href="mailto:advbhupendravikram@gmail.com">Write to us</a>
+        <a class="btn btn-ghost" href="#services">See services</a>
+      </div>
+    </div>
+    <div class="seal-wrap">
+      <div class="seal">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <path id="circlePath" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0" />
+          </defs>
+          <circle cx="100" cy="100" r="94" fill="none" stroke="#a37c2c" stroke-width="1.5" opacity="0.55"/>
+          <circle cx="100" cy="100" r="78" fill="none" stroke="#a37c2c" stroke-width="1.5"/>
+          <text font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="3" fill="#a37c2c">
+            <textPath href="#circlePath" startOffset="0%">GST • INCOME TAX • MSME • UDYAM •</textPath>
+          </text>
+        </svg>
+        <div class="seal-center">
+          <div class="big">ADVOCATE<br/>PRACTICE</div>
+          <div class="small">Since Registration</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">Register of Services</div>
+        <h2>What this practice handles</h2>
+      </div>
+      <div class="section-note">Every service below is filed and tracked directly — scroll to see each one stamped in.</div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-row" data-row>
+        <div class="ledger-num mono">01</div>
+        <div>
+          <div class="ledger-title">GST Registration</div>
+          <div class="ledger-desc">New GSTIN application, document preparation, and follow-up with the department until the certificate is issued.</div>
+        </div>
+        <div class="ledger-actions">
+          <div class="stamp-badge">Available</div>
+          <a class="wa-link" href="https://wa.me/916386767623?text=Hi%2C%20I%27d%20like%20to%20book%20GST%20Registration." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.33 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.51 2 12.04 2zm5.8 14.14c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.15.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>Book on WhatsApp</a>
+        </div>
+      </div>
+      <div class="ledger-row" data-row>
+        <div class="ledger-num mono">02</div>
+        <div>
+          <div class="ledger-title">MSME / Udyam Registration</div>
+          <div class="ledger-desc">Udyam registration for proprietorships, partnerships and small manufacturing or service units, including classification checks.</div>
+        </div>
+        <div class="ledger-actions">
+          <div class="stamp-badge">Available</div>
+          <a class="wa-link" href="https://wa.me/916386767623?text=Hi%2C%20I%27d%20like%20to%20book%20MSME%2FUdyam%20Registration." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.33 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.51 2 12.04 2zm5.8 14.14c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.15.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>Book on WhatsApp</a>
+        </div>
+      </div>
+      <div class="ledger-row" data-row>
+        <div class="ledger-num mono">03</div>
+        <div>
+          <div class="ledger-title">TDS Return Filing</div>
+          <div class="ledger-desc">Quarterly TDS returns (24Q / 26Q), challan reconciliation, and correction filing where entries need to be revised.</div>
+        </div>
+        <div class="ledger-actions">
+          <div class="stamp-badge">Available</div>
+          <a class="wa-link" href="https://wa.me/916386767623?text=Hi%2C%20I%27d%20like%20to%20book%20TDS%20Return%20Filing." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.33 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.51 2 12.04 2zm5.8 14.14c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.15.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>Book on WhatsApp</a>
+        </div>
+      </div>
+      <div class="ledger-row" data-row>
+        <div class="ledger-num mono">04</div>
+        <div>
+          <div class="ledger-title">GST Monthly &amp; Quarterly Return Filing</div>
+          <div class="ledger-desc">GSTR-1 and GSTR-3B under both the regular monthly cycle and the QRMP quarterly scheme, filed to the date.</div>
+        </div>
+        <div class="ledger-actions">
+          <div class="stamp-badge">Available</div>
+          <a class="wa-link" href="https://wa.me/916386767623?text=Hi%2C%20I%27d%20like%20to%20book%20GST%20Monthly%2FQuarterly%20Return%20Filing." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.33 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.51 2 12.04 2zm5.8 14.14c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.15.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>Book on WhatsApp</a>
+        </div>
+      </div>
+      <div class="ledger-row" data-row>
+        <div class="ledger-num mono">05</div>
+        <div>
+          <div class="ledger-title">Income Tax Consultancy</div>
+          <div class="ledger-desc">Return filing, advance tax planning, and notice or assessment support for individuals and small businesses.</div>
+        </div>
+        <div class="ledger-actions">
+          <div class="stamp-badge">Available</div>
+          <a class="wa-link" href="https://wa.me/916386767623?text=Hi%2C%20I%27d%20like%20to%20book%20Income%20Tax%20Consultancy." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.33 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.51 2 12.04 2zm5.8 14.14c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.15.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>Book on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="calendar">
+  <div class="wrap">
+    <div class="calendar-panel">
+      <div class="calendar-head">
+        <div class="section-tag">Filing Calendar</div>
+        <h2>Recurring due dates this practice tracks</h2>
+        <p>A running strip of the returns filed on repeat for clients — monthly GST, quarterly GST/TDS, and the annual income tax deadlines. Hover to pause.</p>
+      </div>
+      <div class="track-wrap">
+        <div class="today-flag"></div>
+        <div class="track" id="track"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">Why clients stay</div>
+        <h2>A practice built on due dates, not reminders</h2>
+      </div>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="num mono">A</div>
+        <h3>Advocate-led</h3>
+        <p>Filings and notices are handled directly by an advocate, not passed through a call centre.</p>
+      </div>
+      <div class="trust-item">
+        <div class="num mono">B</div>
+        <h3>Tracked to the date</h3>
+        <p>Every GST, TDS and MSME deadline on the calendar above is diarised against your registration.</p>
+      </div>
+      <div class="trust-item">
+        <div class="num mono">C</div>
+        <h3>Direct correspondence</h3>
+        <p>One email address, one point of contact — no ticket queues between you and your filing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Send your registration or filing query</h2>
+    <p>Share your GSTIN, PAN or the notice you've received, and the practice will respond with next steps.</p>
+    <div class="contact-options">
+      <a class="btn btn-primary" href="https://wa.me/916386767623?text=Hi%2C%20I%27d%20like%20to%20book%20a%20service." target="_blank" rel="noopener">Book on WhatsApp — 63867 67623</a>
+    </div>
+    <a class="email-link" href="mailto:advbhupendravikram@gmail.com">advbhupendravikram@gmail.com</a>
+    <div class="contact-note">Consultations by prior email or WhatsApp appointment.</div>
+  </div>
+</section>
+
+<footer>
+  BHUPENDRA VIKRAM — ADVOCATE, GST &amp; INCOME TAX CONSULTANCY
+</footer>
+
+<a class="wa-float" href="https://wa.me/916386767623?text=Hi%2C%20I%27d%20like%20to%20book%20a%20service." target="_blank" rel="noopener" aria-label="Book on WhatsApp">
+  <span class="wa-float-label">Book on WhatsApp</span>
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.33 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.51 2 12.04 2zm5.8 14.14c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.45.12.61-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.15.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+</a>
+
+<script>
+// Compliance calendar data — duplicated once for seamless loop
+const dues = [
+  { date: "11th, monthly", form: "GSTR-1", who: "Outward supply return — regular monthly filers", freq: "Monthly", cls: "monthly" },
+  { date: "20th, monthly", form: "GSTR-3B", who: "Summary return &amp; tax payment — monthly scheme", freq: "Monthly", cls: "monthly" },
+  { date: "13th, quarterly", form: "GSTR-1 (QRMP)", who: "Outward supply return — quarterly filers", freq: "Quarterly", cls: "quarterly" },
+  { date: "22nd / 24th, quarterly", form: "GSTR-3B (QRMP)", who: "Quarterly return, by state group", freq: "Quarterly", cls: "quarterly" },
+  { date: "18th, quarterly", form: "CMP-08", who: "Composition scheme taxpayers", freq: "Quarterly", cls: "quarterly" },
+  { date: "31st, quarter-end +1mo", form: "TDS Return", who: "Form 24Q / 26Q, quarterly", freq: "Quarterly", cls: "quarterly" },
+  { date: "15 Jun / Sep / Dec / Mar", form: "Advance Tax", who: "Instalments through the financial year", freq: "Quarterly", cls: "quarterly" },
+  { date: "31st July", form: "ITR Filing", who: "Non-audit individuals &amp; firms", freq: "Annual", cls: "annual" },
+  { date: "31st October", form: "ITR Filing", who: "Accounts requiring audit", freq: "Annual", cls: "annual" },
+];
+
+function cardHTML(d){
+  return `<div class="due-card">
+    <div class="date">${d.date}</div>
+    <div class="form">${d.form}</div>
+    <div class="who">${d.who}</div>
+    <span class="freq ${d.cls}">${d.freq}</span>
+  </div>`;
+}
+
+const track = document.getElementById('track');
+const html = dues.map(cardHTML).join('') + dues.map(cardHTML).join('');
+track.innerHTML = html;
+
+// Reveal ledger rows on scroll
+const rows = document.querySelectorAll('[data-row]');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in-view');
+    }
+  });
+}, { threshold: 0.35 });
+rows.forEach(r=>io.observe(r));
+</script>
+
+</body>
+</html>
